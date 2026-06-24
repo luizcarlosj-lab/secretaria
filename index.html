@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#F2EEE3" />
+<meta name="description" content="Organizador pessoal de tarefas, estudos e projetos." />
+
+<title>Secretária</title>
+
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Secretária" />
+
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, 'Iowan Old Style', serif;
+    background: #F2EEE3;
+    color: #2B2A26;
+  }
+  #root { min-height: 100vh; }
+  @keyframes pinFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .seca-card:hover .seca-trash { opacity: 1; }
+  .seca-trash { opacity: 0; transition: opacity 120ms ease; }
+  .seca-add-btn:hover { background: #2B2A26 !important; color: #F2EEE3 !important; }
+  .seca-chip { cursor: pointer; }
+  .seca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) {
+    .seca-grid { grid-template-columns: 1fr !important; }
+    .seca-header { flex-direction: column; align-items: flex-start !important; gap: 10px; }
+  }
+  input, select, button { font-family: inherit; }
+  input[type="text"], input[type="date"], select {
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react" src="app.js"></script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
